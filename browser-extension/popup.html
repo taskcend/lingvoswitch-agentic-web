@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingvoSwitch</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: #1D2535;
+      --muted: #606B7C;
+      --subtle: #F6F7F9;
+      --panel: #FFFFFF;
+      --accent: #1760DF;
+      --fill: #175CD9;
+      --toggle: #1477F2;
+      --border: #E1E5EB;
+      --track: #BBBFC7;
+      --blue-soft: #E8F0FF;
+      --ok: #15734B;
+      --ok-soft: #E3F5EB;
+      --err: #B73345;
+      --err-soft: #FCE9ED;
+      --warn: #8C5303;
+      --warn-soft: #FFF3DA;
+      --over: rgba(20, 41, 69, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #F1F4FA;
+        --muted: #A7B2C3;
+        --subtle: #20242B;
+        --panel: #2B3039;
+        --accent: #78ABFF;
+        --fill: #245DC3;
+        --toggle: #1577EF;
+        --border: #434A56;
+        --track: #535B66;
+        --blue-soft: #263F64;
+        --ok: #78DEAC;
+        --ok-soft: #1D4638;
+        --err: #FF95A0;
+        --err-soft: #4F303C;
+        --warn: #FFCB7F;
+        --warn-soft: #4F3F27;
+        --over: rgba(241, 244, 250, 0.07);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 316px;
+      background: var(--panel);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.38;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible + .slider {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .status-pill.connected {
+      color: var(--ok);
+    }
+
+    .status-pill.paused {
+      color: var(--warn);
+    }
+
+    .status-pill.offline {
+      color: var(--err);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Current Website Card */
+    .site-card {
+      background: var(--subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .site-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .site-globe {
+      width: 19px;
+      height: 19px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .site-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .site-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .site-host {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pause-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+
+    .pause-btn:hover:not(:disabled) {
+      background: var(--over);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pause-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .pause-btn.is-paused {
+      background: var(--fill);
+      border-color: transparent;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .pause-btn.is-paused:hover:not(:disabled) {
+      background: var(--fill);
+      color: #FFFFFF;
+      filter: brightness(1.08);
+    }
+
+    .pause-btn:disabled {
+      opacity: 0.47;
+      cursor: default;
+    }
+
+    /* Warning / Offline Banners */
+    .notice-banner {
+      border-radius: 12px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .notice-banner.hidden {
+      display: none;
+    }
+
+    .notice-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .notice-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--warn);
+    }
+
+    .notice-desc {
+      font-size: 12px;
+      color: var(--warn);
+      opacity: 0.92;
+    }
+
+    .notice-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      min-height: 28px;
+      min-width: 54px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, transform 120ms ease;
+    }
+
+    .notice-btn:hover:not(:disabled) {
+      background: var(--subtle);
+    }
+
+    .notice-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* Preferences Group */
+    .prefs {
+      background: var(--subtle);
+      border-radius: 12px;
+      padding: 0 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0;
+      cursor: pointer;
+    }
+
+    .toggle-row + .toggle-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .toggle-row.is-soft-disabled {
+      cursor: default;
+    }
+
+    .toggle-row.is-soft-disabled .toggle-title {
+      color: var(--muted);
+    }
+
+    .toggle-row.is-soft-disabled .switch {
+      opacity: 0.45;
+    }
+
+    .toggle-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .toggle-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 120ms ease;
+    }
+
+    .toggle-row:hover:not(.is-soft-disabled) .toggle-title {
+      color: var(--accent);
+    }
+
+    .toggle-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Native-Style Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 33px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 33px;
+      height: 20px;
+      margin: 0;
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: var(--track);
+      transition: background-color 160ms ease;
+      pointer-events: none;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(20, 41, 71, 0.26);
+      transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--toggle);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(13px);
+    }
+
+    /* Meta & Shortcuts Footer */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pair-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--blue-soft);
+      white-space: nowrap;
+      max-width: 132px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shortcuts {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .shortcut-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" alt="LingvoSwitch">
+        <div class="brand-text">
+          <span class="brand-title">LingvoSwitch</span>
+          <span class="brand-sub" id="providerStatus">Checking Mac…</span>
+        </div>
+      </div>
+      <div class="status-pill offline" id="statusPill" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Checking…</span>
+      </div>
+    </header>
+
+    <div class="site-card">
+      <div class="site-left">
+        <svg class="site-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <ellipse cx="12" cy="12" rx="4.5" ry="9.5"/>
+          <path d="M3 9h18M3 15h18"/>
+        </svg>
+        <div class="site-info">
+          <span class="site-label">Current site</span>
+          <span class="site-host" id="siteHostLabel">Loading…</span>
+        </div>
+      </div>
+      <button type="button" class="pause-btn" id="sitePauseBtn" disabled>Pause</button>
+    </div>
+
+    <div class="notice-banner hidden" id="offlineBanner" role="status">
+      <div class="notice-copy">
+        <span class="notice-title">Open LingvoSwitch on your Mac, then try again.</span>
+      </div>
+      <button type="button" class="notice-btn" id="retryBtn">Retry</button>
+    </div>
+
+    <div class="notice-banner hidden" id="secureInputBanner" role="alert">
+      <div class="notice-copy">
+        <span class="notice-title" id="secureInputHeadline">Secure Input paused keyboard monitoring on your Mac.</span>
+        <span class="notice-desc" id="secureInputHint">Finish any active password prompt, then recheck.</span>
+      </div>
+      <button type="button" class="notice-btn" id="secureInputRecheckBtn">Recheck</button>
+    </div>
+
+    <div class="prefs">
+      <label class="toggle-row">
+        <span class="toggle-meta">
+          <span class="toggle-title">Inline corrections</span>
+          <span class="toggle-desc">Spelling, grammar and clarity</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleUnderlines" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" id="neuralUnderlinesRow">
+        <span class="toggle-meta">
+          <span class="toggle-title">AI suggestions</span>
+          <span class="toggle-desc" id="neuralUnderlinesDesc">Additional grammar checks</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleNeuralUnderlines" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row">
+        <span class="toggle-meta">
+          <span class="toggle-title">Double-click synonyms</span>
+          <span class="toggle-desc">Find another word</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleSynonyms" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row" id="selectionQuickBarRow">
+        <span class="toggle-meta">
+          <span class="toggle-title">Selection toolbar</span>
+          <span class="toggle-desc" id="selectionQuickBarDesc">Fix, rewrite or translate text</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleSelectionQuickBar" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row">
+        <span class="toggle-meta">
+          <span class="toggle-title">Predictions</span>
+          <span class="toggle-desc">Press Tab to accept a suggestion</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="togglePredictions" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+
+      <label class="toggle-row">
+        <span class="toggle-meta">
+          <span class="toggle-title">Writing score</span>
+          <span class="toggle-desc">Show a badge in the editor</span>
+        </span>
+        <span class="switch">
+          <input type="checkbox" role="switch" id="toggleCornerPill" checked>
+          <span class="slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="meta-row">
+      <span class="pair-badge" id="activePairsBadge" title="Active English ↔ Language automatic switch pair(s) in LingvoSwitch">EN ↔ UK/RU</span>
+      <span id="dialectBadge" title="English spelling preference (synced from LingvoSwitch)">Auto</span>
+      <span id="learnedCountTag" title="Accepted rewrites learned in Personal Voice Memory">0 learned</span>
+      <span id="versionTag">v6.0.2</span>
+    </div>
+
+    <div class="shortcuts">
+      <span class="shortcut-item"><kbd class="keycap">&#8984;/</kbd>Fix</span>
+      <span class="shortcut-item"><kbd class="keycap">&#8997;&#8984;E</kbd>Actions</span>
+      <span class="shortcut-item"><kbd class="keycap">&#8997;&#8984;T</kbd>Translate</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

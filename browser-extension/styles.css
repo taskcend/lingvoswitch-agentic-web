@@ -1,0 +1,71 @@
+/* LingvoSwitch v6.0.2 — Zero-Conflict CSS Custom Highlight Styles */
+
+::highlight(ls-spelling) {
+  text-decoration: underline wavy #E04B56;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+
+::highlight(ls-grammar) {
+  text-decoration: underline wavy #E04B56;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+
+::highlight(ls-punctuation) {
+  text-decoration: underline wavy #DD881C;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+
+::highlight(ls-fluency) {
+  text-decoration: underline solid #4685F4;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+
+::highlight(ls-style) {
+  text-decoration: underline solid #4685F4;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+
+::highlight(ls-active) {
+  background-color: #E8F0FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  ::highlight(ls-spelling),
+  ::highlight(ls-grammar) {
+    text-decoration-color: #FF95A0;
+  }
+
+  ::highlight(ls-punctuation) {
+    text-decoration-color: #FFCB7F;
+  }
+
+  ::highlight(ls-fluency),
+  ::highlight(ls-style) {
+    text-decoration-color: #78ABFF;
+  }
+
+  ::highlight(ls-active) {
+    background-color: #263F64;
+  }
+}
+
+#lingoswitch-v5-host {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: 2147483646 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
