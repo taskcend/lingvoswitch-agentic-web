@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "lingvoswitch_studio"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
