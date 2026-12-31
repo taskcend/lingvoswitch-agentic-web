@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.env
+.env*
+*.mp4
+*.mov
+*.log
+*.pem
+*.key
+*.p12
+*.p8
+*.mobileprovision
+.chrome-profile/
+tmp/
