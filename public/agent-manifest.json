@@ -1,0 +1,127 @@
+{
+  "brand": "LingvoSwitch Agentic Web Studio",
+  "version": "6.0.2",
+  "networks": [
+    {
+      "name": "lingvoswitch_studio",
+      "front_man": "lingvoswitch_coordinator",
+      "hocon": "./agents/lingvoswitch.network.json",
+      "description": "Browser-native multilingual multi-agent studio orchestrating 17-pair keyboard layout auto-switching, exact decimal semantic math, and 18-language proofreading & 4-tone rewrites powered by Google DeepMind Gemini API and Gemma 4.",
+      "tags": [
+        "agentified-website",
+        "multilingual",
+        "gemini",
+        "gemma4",
+        "productivity"
+      ],
+      "sample_queries": [
+        "Recover wrong-layout text ghbdtn, nmsfte, dkssud, and akuo across Russian, Hindi, Korean, and Hebrew.",
+        "Revenue $4,850.00, ad spend $1,620.40, platform fee $229.60 — calculate net profit, margin %, and ROI %.",
+        "Proofread and rewrite in 4 tones: Can we do improvements in Friday for discuss about actual version until tomorrow?",
+        "Stage and replace the active studio document with the polished version."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [
+    "https://worldwideagenticweb.org",
+    "https://agentatlas.org"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts partner WWAW origins over HTTPS only after explicit visitor approval on the consent card; BYOK credentials and private sly_data never cross site boundaries."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lingvoswitch_studio",
+    "front_man": "lingvoswitch_coordinator",
+    "available": false,
+    "reason": "Self-contained browser-native WWAW bundle; grounded capabilities run via local registered site actions."
+  },
+  "theme": {
+    "primary": "#1a4bff"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lingvoswitch_studio",
+        "front_man": "lingvoswitch_coordinator",
+        "aliases": [
+          "lingvoswitch_studio",
+          "lingvoswitch_coordinator"
+        ],
+        "url": "lingvoswitch_studio"
+      }
+    ],
+    "imports": [
+      {
+        "name": "peer_agent_directory",
+        "default_url": "https://worldwideagenticweb.org/agents/directory"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./lingvoswitch-agent.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_document",
+      "switch_keyboard_layout",
+      "compute_semantic_math",
+      "proofread_and_rewrite",
+      "stage_rewrite_draft",
+      "commit_document_replacement"
+    ],
+    "effects": {
+      "read": [
+        "get_workspace_document",
+        "switch_keyboard_layout",
+        "compute_semantic_math",
+        "proofread_and_rewrite"
+      ],
+      "write": [
+        "stage_rewrite_draft"
+      ],
+      "irreversible": [
+        "commit_document_replacement"
+      ]
+    }
+  },
+  "links": {
+    "peer_agent_directory": "https://worldwideagenticweb.org/agents/directory"
+  },
+  "metadata": {
+    "spec_profile": "wwaw-mvp-0.3",
+    "license": "Apache-2.0",
+    "app_version": "6.0.2",
+    "supported_models": {
+      "google_gemini_api": [
+        "models/gemini-3.8-flash",
+        "models/gemini-3.5-flash-lite",
+        "models/gemini-2.5-flash"
+      ],
+      "local_ollama_gemma4": [
+        "gemma4:12b",
+        "gemma4:e4b",
+        "qwen3:8b"
+      ]
+    }
+  }
+}

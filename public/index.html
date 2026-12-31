@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LingvoSwitch Agentic Web Studio — WWAW Multilingual Multi-Agent Workspace</title>
+  <meta name="description" content="Open Agentic Web (WWAW MVP 0.3) browser-native multi-agent studio for 17-pair keyboard layout recovery, exact base-10 decimal semantic math, and 18-language proofreading &amp; 4-tone rewrites powered by Google DeepMind Gemini API and Gemma 4.">
+  <meta name="theme-color" content="#0b1a44">
+  <meta property="og:title" content="LingvoSwitch Agentic Web Studio — WWAW Multilingual Multi-Agent Workspace">
+  <meta property="og:description" content="Portable Neuro SAN multi-agent network running natively in your browser with Google DeepMind Gemini API (BYOK), local Gemma 4 via Ollama, Mac Loopback Bridge discovery, and cross-origin WWAW peer composition.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.taskcend.com/lingvoswitch-assets/01-writing-studio.jpg">
+  <link rel="icon" href="/lingvoswitch-assets/icon.png" type="image/png">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./lingvoswitch-agent.css">
+  <script src="./lingvoswitch-agent.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to agent studio</a>
+
+  <header class="aw-header">
+    <div class="aw-wrap aw-nav-inner">
+      <a class="aw-brand" href="/lingvoswitch.html" aria-label="LingvoSwitch by Taskcend">
+        <img src="/lingvoswitch-assets/icon.png" width="32" height="32" alt="">
+        <span class="aw-brand-lockup">
+          <strong>LingvoSwitch</strong>
+          <span>WWAW Agent Studio · v6.0.2</span>
+        </span>
+      </a>
+
+      <nav class="aw-nav" aria-label="Agentic workspace navigation">
+        <a href="/lingvoswitch.html">macOS App</a>
+        <a href="/lingvoswitch-agent.html" aria-current="page">Agent Studio</a>
+        <a href="#inspector-section">Manifest &amp; Peers</a>
+        <a href="/.well-known/agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a href="/agents/lingvoswitch.network.json" target="_blank" rel="noopener">network.json</a>
+      </nav>
+
+      <div class="aw-nav-actions">
+        <a class="aw-btn aw-btn-ghost" href="/lingvoswitch.html#changelog">v6.0.2 Notes</a>
+        <a class="aw-btn aw-btn-primary" href="/downloads/LingvoSwitch-Installer.dmg" download="LingvoSwitch-Installer.dmg">
+          <svg class="aw-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3.25v9.25m0 0-3.5-3.5m3.5 3.5 3.5-3.5M4 15.75h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Download Mac App</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="aw-hero" aria-labelledby="studio-heading">
+      <div class="aw-wrap">
+        <div class="aw-hero-grid" data-enter="ready">
+          <div class="aw-hero-copy">
+            <h1 id="studio-heading">Multilingual Multi-Agent Writing &amp; Math Network, Running in Your Browser.</h1>
+            <p class="aw-lead">
+              A portable Worldwide Agentic Web (<strong>WWAW MVP&nbsp;0.3</strong>) network published as declarative JSON and executed 100% client-side. Bring your own <strong>Google DeepMind Gemini API</strong> key, connect local <strong>Gemma&nbsp;4</strong> via Ollama, link the <strong>LingvoSwitch macOS Bridge</strong>, or test every capability immediately in Zero-Key Deterministic Mode.
+            </p>
+          </div>
+
+          <div class="aw-spec-strip" aria-label="Published WWAW network identity">
+            <div class="aw-spec-cell">
+              <span class="aw-spec-label">Published Network</span>
+              <code id="spec-network-name">lingvoswitch_studio</code>
+            </div>
+            <div class="aw-spec-cell">
+              <span class="aw-spec-label">Front-Man Agent</span>
+              <code id="spec-front-man">lingvoswitch_coordinator</code>
+            </div>
+            <div class="aw-spec-cell">
+              <span class="aw-spec-label">Active Inference</span>
+              <span id="spec-active-mode" class="aw-status-pill" data-tone="neutral">Zero-Key Instant Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pluggable Inference & BYOK Control Bar -->
+        <section class="aw-router-bar" aria-labelledby="router-heading">
+          <div class="aw-router-top">
+            <div class="aw-router-title-group">
+              <h2 id="router-heading">Pluggable LLM Router &amp; Bring-Your-Own-Key Custody</h2>
+              <p id="byok-custody-note">Keys stay in tab-scoped <code>sessionStorage</code> only and go exclusively to your selected model router — never to Taskcend servers or peer sites.</p>
+            </div>
+            <div class="aw-router-quick-btns">
+              <button type="button" id="discover-mac-bridge-btn" class="aw-btn aw-btn-subtle">
+                <svg class="aw-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3.5 10a6.5 6.5 0 0 1 11.2-4.48M16.5 10a6.5 6.5 0 0 1-11.2 4.48M14.7 2.75v2.9h-2.9M5.3 17.25v-2.9h2.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Discover Local Mac Bridge &amp; Ollama</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="aw-router-controls">
+            <div class="aw-field">
+              <label for="router-provider">Inference Router</label>
+              <select id="router-provider" name="routerProvider">
+                <option value="gemini" selected>Google DeepMind Gemini API (BYOK · AI Studio)</option>
+                <option value="ollama">Local Ollama (Gemma 4 / Qwen 3 · 127.0.0.1:11434)</option>
+                <option value="bridge">Local LingvoSwitch Mac Bridge (127.0.0.1:47621)</option>
+                <option value="deterministic">Zero-Key Deterministic Browser Engine</option>
+              </select>
+            </div>
+
+            <div class="aw-field">
+              <label for="router-model">Model Preset</label>
+              <select id="router-model" name="routerModel">
+                <optgroup label="Google DeepMind Gemini API">
+                  <option value="models/gemini-3.8-flash" selected>gemini-3.8-flash (Default · Low Latency)</option>
+                  <option value="models/gemini-3.5-flash-lite">gemini-3.5-flash-lite (High Throughput)</option>
+                  <option value="models/gemini-2.5-flash">gemini-2.5-flash (Compatible Tier)</option>
+                </optgroup>
+                <optgroup label="Local Ollama · Google DeepMind Gemma 4 (Apache 2.0)">
+                  <option value="gemma4:12b">gemma4:12b (Gemma 4 12B · Apache 2.0)</option>
+                  <option value="gemma4:e4b">gemma4:e4b (Gemma 4 E4B · Fast Local)</option>
+                  <option value="qwen3:8b">qwen3:8b (Qwen 3 8B · Multilingual)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="aw-field aw-field-key">
+              <label for="byok-key-input">API Key (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get free Gemini key</a>)</label>
+              <div class="aw-key-row">
+                <input
+                  id="byok-key-input"
+                  name="apiKey"
+                  type="password"
+                  data-agent-check="key"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Paste AIza… or AQ.… Gemini API key (sessionStorage only)">
+                <button id="byok-save-btn" type="button" class="aw-btn aw-btn-primary" data-agent-check="key-save">Save Key</button>
+                <button id="byok-clear-btn" type="button" class="aw-btn aw-btn-ghost">Clear Key</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="local-discovery-banner" class="aw-discovery-banner" hidden role="status"></div>
+        </section>
+
+        <!-- Primary 2-Column Studio Workspace -->
+        <div class="aw-workspace-grid">
+          <!-- Left Column: Grounded Document Canvas & Scenario Triggers -->
+          <section class="aw-panel aw-doc-panel" aria-labelledby="doc-panel-heading">
+            <div class="aw-panel-head">
+              <div>
+                <h2 id="doc-panel-heading">Grounded Studio Document</h2>
+                <p>Registered site actions read, stage previews, and request confirmation before committing edits here.</p>
+              </div>
+              <div class="aw-doc-badges">
+                <span id="doc-metrics-badge" class="aw-metric-chip">3 lines · 47 words</span>
+                <button type="button" id="doc-reset-btn" class="aw-btn aw-btn-ghost aw-btn-xs">Reset Sample</button>
+              </div>
+            </div>
+
+            <div class="aw-doc-editor-wrap">
+              <label for="workspace-document" class="aw-sr-only">Active workspace document text</label>
+              <textarea id="workspace-document" rows="9" spellcheck="false">Team greeting tokens: ghbdtn коллеги, nmsfte team, dkssud partners, akuo!
+Can we do improvements in Friday for discuss about actual version until tomorrow?
+Q4 campaign numbers: revenue $4,850.00, ad spend $1,620.40, platform fee $229.60 — net profit and margin are pending.</textarea>
+            </div>
+
+            <!-- Staged Draft Preview (populated by website_stage_rewrite_draft) -->
+            <div id="staged-draft-card" class="aw-staged-card" hidden>
+              <div class="aw-staged-head">
+                <strong>Staged Rewrite Draft (Undoable Write)</strong>
+                <span id="staged-draft-tone" class="aw-status-pill" data-tone="cobalt">Natural</span>
+              </div>
+              <pre id="staged-draft-text" class="aw-staged-pre"></pre>
+              <div class="aw-staged-actions">
+                <button type="button" id="staged-apply-btn" class="aw-btn aw-btn-primary aw-btn-xs">Review &amp; Commit to Document</button>
+                <button type="button" id="staged-dismiss-btn" class="aw-btn aw-btn-ghost aw-btn-xs">Dismiss Preview</button>
+              </div>
+            </div>
+
+            <!-- 1-Click Multi-Agent Test Scenarios -->
+            <div class="aw-scenarios">
+              <div class="aw-scenarios-head">
+                <h3>One-Click Multi-Agent Scenarios</h3>
+                <span>Runs immediately with Gemini BYOK, Gemma 4, or Zero-Key Engine</span>
+              </div>
+              <div class="aw-scenario-grid">
+                <button type="button" class="aw-scenario-card" data-scenario="layout">
+                  <strong>17-Pair Wrong-Layout Recovery</strong>
+                  <span>Convert <code>ghbdtn</code> (RU), <code>ghbdsn</code> (UK), <code>nmsfte</code> (HI), <code>dkssud</code> (KO Hangul), <code>akuo</code> (HE), <code>;erci</code> (FR), <code>gro-</code> (DE).</span>
+                </button>
+                <button type="button" class="aw-scenario-card" data-scenario="math">
+                  <strong>Exact Decimal Profit, Margin &amp; ROI</strong>
+                  <span>Audit <code>$4,850.00</code> revenue minus <code>$1,620.40</code> ad spend and <code>$229.60</code> fee with scaled base-10 arithmetic.</span>
+                </button>
+                <button type="button" class="aw-scenario-card" data-scenario="rewrite">
+                  <strong>Multilingual Proofread &amp; 4-Tone Rewrite</strong>
+                  <span>Fix English &amp; Ukrainian Surzhyk slips and generate Natural, Professional, Concise, and Friendly variants.</span>
+                </button>
+                <button type="button" class="aw-scenario-card" data-scenario="full">
+                  <strong>Full 4-Agent Pipeline + Irreversible Commit</strong>
+                  <span>Orchestrate layout switch, exact math, editorial polish, and runtime-guarded document replacement.</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right Column: Multi-Agent Coordinator Chat, Graph Status & Runtime Consent -->
+          <section class="aw-panel aw-chat-panel" aria-labelledby="chat-panel-heading">
+            <div class="aw-panel-head">
+              <div>
+                <h2 id="chat-panel-heading">Coordinator &amp; Sub-Agent Runtime</h2>
+                <p>Browser-executed Neuro SAN graph with tool argument validation and runtime-owned confirmation.</p>
+              </div>
+              <button type="button" id="chat-clear-btn" class="aw-btn aw-btn-ghost aw-btn-xs">Reset Session</button>
+            </div>
+
+            <!-- Live 4-Agent Topology Bar -->
+            <div class="aw-topology" role="list" aria-label="Active multi-agent graph nodes">
+              <div class="aw-node" role="listitem" data-agent-node="lingvoswitch_coordinator" data-state="ready">
+                <span class="aw-node-dot"></span>
+                <div>
+                  <strong>Coordinator</strong>
+                  <span>Front-Man</span>
+                </div>
+              </div>
+              <div class="aw-node" role="listitem" data-agent-node="layout_switch_agent" data-state="idle">
+                <span class="aw-node-dot"></span>
+                <div>
+                  <strong>LayoutSwitch</strong>
+                  <span>17 Pairs · Hangul</span>
+                </div>
+              </div>
+              <div class="aw-node" role="listitem" data-agent-node="semantic_math_agent" data-state="idle">
+                <span class="aw-node-dot"></span>
+                <div>
+                  <strong>SemanticMath</strong>
+                  <span>Exact Decimal</span>
+                </div>
+              </div>
+              <div class="aw-node" role="listitem" data-agent-node="editorial_rewrite_agent" data-state="idle">
+                <span class="aw-node-dot"></span>
+                <div>
+                  <strong>EditorialRewrite</strong>
+                  <span>4 Tones · 18 Langs</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canonical WWAW Grounded Site Action Catalog Disclosure -->
+            <div class="ns-action-status aw-action-disclosure">
+              <strong>Actions: </strong>
+              <span class="ns-action-list">get_workspace_document (read), switch_keyboard_layout (read), compute_semantic_math (read), proofread_and_rewrite (read), stage_rewrite_draft (write), commit_document_replacement (asks you first)</span>
+            </div>
+
+            <!-- Conversation Log -->
+            <div id="agent-chat-log" class="aw-chat-log" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+            <!-- Runtime-Owned Confirmation & Peer Visitor Consent Slot -->
+            <div id="agent-consent-slot" class="aw-consent-slot" hidden></div>
+
+            <!-- Composer Form -->
+            <form id="agent-chat-form" class="aw-composer">
+              <label for="agent-chat-input" class="aw-sr-only">Ask the LingvoSwitch multi-agent network</label>
+              <textarea
+                id="agent-chat-input"
+                name="prompt"
+                rows="2"
+                data-agent-check="input"
+                placeholder="Ask the LingvoSwitch Coordinator to recover wrong-layout text, compute exact profit &amp; margin, or rewrite in 4 tones…"></textarea>
+              <div class="aw-composer-footer">
+                <span id="turn-status-text" class="aw-turn-status" role="status">Ready · Zero-Key deterministic fallback active until an API key is saved.</span>
+                <div class="aw-composer-btns">
+                  <button type="button" id="zero-key-demo-btn" class="aw-btn aw-btn-subtle">Zero-Key Demo</button>
+                  <button type="submit" id="agent-chat-send" class="aw-btn aw-btn-primary" data-agent-check="send">Run Agent Network</button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- WWAW Interoperability Inspector: Trace, Manifest/Network Schema Validator & Cross-Domain Peer Discovery -->
+    <section id="inspector-section" class="aw-inspector-section" aria-labelledby="inspector-heading">
+      <div class="aw-wrap">
+        <div class="aw-inspector-head">
+          <div>
+            <h2 id="inspector-heading">Interoperability, Live Handoff Trace &amp; WWAW Peer Discovery</h2>
+            <p>Inspect every inter-agent delegation, verify live <code>/.well-known/agent-manifest.json</code> conformance, and compose external WWAW peer networks with explicit visitor consent.</p>
+          </div>
+          <div class="aw-tablist" role="tablist" aria-label="WWAW studio inspector views">
+            <button type="button" role="tab" id="tab-btn-trace" aria-controls="tab-panel-trace" aria-selected="true" class="aw-tab">
+              Live Handoff Trace (<span id="trace-count">0</span>)
+            </button>
+            <button type="button" role="tab" id="tab-btn-manifest" aria-controls="tab-panel-manifest" aria-selected="false" class="aw-tab">
+              Manifest &amp; Graph JSON
+            </button>
+            <button type="button" role="tab" id="tab-btn-peers" aria-controls="tab-panel-peers" aria-selected="false" class="aw-tab">
+              External Peer Discovery
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Execution & Handoff Trace -->
+        <div id="tab-panel-trace" role="tabpanel" aria-labelledby="tab-btn-trace" class="aw-tabpanel">
+          <div class="aw-trace-toolbar">
+            <span>Records router selection, internal sub-agent delegations, grounded <code>website_*</code> calls, <code>sly_data</code> filtering, and consent receipts. Secrets are never recorded.</span>
+            <button type="button" id="trace-clear-btn" class="aw-btn aw-btn-ghost aw-btn-xs">Clear Trace</button>
+          </div>
+          <ol id="trace-list" class="aw-trace-list"></ol>
+        </div>
+
+        <!-- Panel 2: Live Manifest & Network Definition Validator -->
+        <div id="tab-panel-manifest" role="tabpanel" aria-labelledby="tab-btn-manifest" class="aw-tabpanel" hidden>
+          <div class="aw-manifest-grid">
+            <div class="aw-manifest-checks-card">
+              <div class="aw-subcard-head">
+                <h3>WWAW MVP 0.3 Live Conformance Checks</h3>
+                <button type="button" id="revalidate-manifest-btn" class="aw-btn aw-btn-subtle aw-btn-xs">Re-fetch &amp; Validate</button>
+              </div>
+              <ul id="conformance-checklist" class="aw-checklist"></ul>
+            </div>
+
+            <div class="aw-json-viewer-card">
+              <div class="aw-subcard-head">
+                <div class="aw-json-switch">
+                  <button type="button" id="view-manifest-json-btn" class="aw-btn aw-btn-subtle aw-btn-xs" data-active="true">/.well-known/agent-manifest.json</button>
+                  <button type="button" id="view-network-json-btn" class="aw-btn aw-btn-ghost aw-btn-xs" data-active="false">/agents/lingvoswitch.network.json</button>
+                  <button type="button" id="view-links-json-btn" class="aw-btn aw-btn-ghost aw-btn-xs" data-active="false">/links.json</button>
+                </div>
+                <button type="button" id="copy-json-btn" class="aw-btn aw-btn-ghost aw-btn-xs">Copy JSON</button>
+              </div>
+              <pre id="manifest-json-code" class="aw-code-block">Loading published WWAW artifact…</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Cross-Domain WWAW Peer Discovery & Local Composition -->
+        <div id="tab-panel-peers" role="tabpanel" aria-labelledby="tab-btn-peers" class="aw-tabpanel" hidden>
+          <div class="aw-peer-grid">
+            <div class="aw-peer-controls-card">
+              <h3>Discover &amp; Compose External WWAW Agent Site</h3>
+              <p>
+                Per WWAW MVP&nbsp;§3.2, peer agent networks are fetched as declarative data and instantiated locally in your browser using <em>your</em> active router. Your BYOK key and private <code>sly_data</code> are never transmitted to the peer origin, and contact always requires your explicit approval first.
+              </p>
+
+              <div class="aw-field">
+                <label for="peer-url-input">Peer Network or Manifest URL</label>
+                <div class="aw-key-row">
+                  <input
+                    id="peer-url-input"
+                    type="url"
+                    value="https://www.taskcend.com/lingvoswitch-agent/lingvoswitch_studio"
+                    placeholder="https://peer.example/agents/network_name">
+                  <button type="button" id="peer-discover-btn" class="aw-btn aw-btn-primary">Request Peer Discovery</button>
+                </div>
+              </div>
+
+              <div class="aw-peer-presets">
+                <span>Quick targets:</span>
+                <button type="button" class="aw-btn aw-btn-ghost aw-btn-xs" data-peer-preset="self">Self-Origin Loopback Check</button>
+                <button type="button" class="aw-btn aw-btn-ghost aw-btn-xs" data-peer-preset="https://www.taskcend.com/lingvoswitch-agent/lingvoswitch_studio">Live Taskcend Studio</button>
+                <button type="button" class="aw-btn aw-btn-ghost aw-btn-xs" data-peer-preset="http://127.0.0.1:47621/lingvoswitch_local_node">Local Mac Bridge (127.0.0.1:47621)</button>
+                <button type="button" class="aw-btn aw-btn-ghost aw-btn-xs" data-peer-preset="https://worldwideagenticweb.org/agents/directory">WWAW Public Directory</button>
+              </div>
+            </div>
+
+            <div class="aw-peer-result-card">
+              <div class="aw-subcard-head">
+                <h3>Peer Discovery &amp; Trust Boundary Receipt</h3>
+                <span id="peer-status-badge" class="aw-status-pill" data-tone="neutral">Awaiting Request</span>
+              </div>
+              <pre id="peer-result-code" class="aw-code-block">Select or enter a WWAW peer URL and click "Request Peer Discovery". For cross-origin targets, the runtime will present a visitor consent card before any network packet leaves your browser.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aw-footer">
+    <div class="aw-wrap aw-footer-inner">
+      <div>
+        <strong>LingvoSwitch Agentic Web Studio · v6.0.2 (Build 602)</strong>
+        <p>Open-source WWAW MVP&nbsp;0.3 browser runtime (Apache-2.0) · Powered by Google DeepMind Gemini API &amp; Gemma 4 · Zero server-side key custody.</p>
+      </div>
+      <div class="aw-footer-links">
+        <a href="/lingvoswitch.html">macOS Product Page</a>
+        <a href="/.well-known/agent-manifest.json">/.well-known/agent-manifest.json</a>
+        <a href="/agents/lingvoswitch.network.json">lingvoswitch.network.json</a>
+        <a href="/lingvoswitch-privacy.html">Privacy Policy</a>
+        <a href="/lingvoswitch-support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "lingvoswitch_studio": {
+      "peer_agent_directory": "https://worldwideagenticweb.org/agents/directory"
+    }
+  }
+}
