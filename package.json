@@ -1,0 +1,24 @@
+{
+  "name": "lingvoswitch-agentic-web-studio",
+  "version": "6.0.2",
+  "description": "Open Agentic Web (WWAW MVP 0.3) browser-native multilingual multi-agent studio powered by Google DeepMind Gemini API and Gemma 4.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/wwaw-agent-studio.test.mjs"
+  },
+  "keywords": [
+    "agentic-web",
+    "wwaw",
+    "neuro-san",
+    "gemini",
+    "gemma-4",
+    "multilingual",
+    "byok",
+    "browser-agents"
+  ]
+}
